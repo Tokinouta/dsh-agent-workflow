@@ -1,0 +1,26 @@
+id: "workflow-no-unauthenticated-webfetch-on-private-docs"
+kind: "decision_policy"
+status: "active"
+title: "Use Authenticated Doc Reader Skill Instead of Raw web_fetch on Private Docs"
+layer: 3
+category: "taboo"
+domain: "docs"
+strength: "mandatory"
+recommended_op: "spec-read-table"
+confidence: 0.98
+summary: "Never call unauthenticated web_fetch on private enterprise document URLs; use the authenticated doc/sheet reader skill."
+intent: "Avoid 401/login-wall HTML responses when reading private specification documents."
+triggers:
+  tools: ["web_fetch"]
+  keywords: ["internal-docs.example.com", "/wiki/", "/sheets/"]
+behavioral_effect:
+  action: "Use `spec-read-table` (`doc-reader` / `sheet-reader` skill) to read private documents."
+  prohibit:
+    - "Calling `web_fetch` directly on private authenticated document URLs"
+  prefer:
+    - "Loading `doc-reader` or `sheet-reader` via `spec-read-table`"
+guidance:
+  prefer:
+    - "Use `spec-read-table` (`doc-reader` / `sheet-reader`)"
+  prohibit:
+    - "Calling `web_fetch` on private authenticated document URLs"

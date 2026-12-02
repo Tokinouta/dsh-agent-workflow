@@ -1,0 +1,44 @@
+version: 1
+artifact_types:
+  SpecDocUrl:
+    description: "Benchmark or specification document URL"
+    aliases: ["spec_url", "doc_url", "benchmark_url"]
+  BenchmarkSpec:
+    description: "Parsed benchmark baseline, target metrics, and target build version"
+    aliases: ["baseline_spec", "spec_data"]
+  TargetDevice:
+    description: "Connected target device or test environment identifier"
+    aliases: ["device_serial", "attached_device", "test_host"]
+  BuildArtifact:
+    description: "CI build ID or firmware/image version string"
+    aliases: ["build_id", "image_version", "firmware_build"]
+  VerifiedTargetEnv:
+    description: "Target device/environment verified to match the baseline build artifact"
+    aliases: ["verified_device", "matched_test_env"]
+  ProfileReport:
+    description: "Runtime memory or performance profile breakdown with dominant hotspots"
+    aliases: ["memory_profile", "perf_profile"]
+  HotspotSymbolMap:
+    description: "Source file paths, symbols, and ownership mapped from profile hotspots"
+    aliases: ["symbol_map", "source_locations"]
+  PullRequestRef:
+    description: "Code review change or pull request identifier"
+    aliases: ["pr_id", "change_id", "cl_number"]
+  ChangeMetadata:
+    description: "Repository, target branch, and commit details of a change"
+    aliases: ["pr_metadata", "commit_info"]
+  CheckVerdict:
+    description: "CI check status and review readiness verdict"
+    aliases: ["ci_verdict", "gate_verdict"]
+  IssueTicketRef:
+    description: "Issue tracker ticket key or crash report path"
+    aliases: ["ticket_id", "issue_key"]
+  RootCauseReport:
+    description: "Root-cause diagnosis and subsystem attribution report"
+    aliases: ["rca_report", "diagnosis_report"]
+  ReportDocUrl:
+    description: "Published engineering report document URL"
+    aliases: ["report_url", "published_doc"]
+  WorklogEntryReceipt:
+    description: "Recorded engineering worklog or tracker update receipt"
+    aliases: ["worklog_receipt"]

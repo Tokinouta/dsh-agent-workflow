@@ -1,0 +1,26 @@
+id: "workflow-verify-baseline-build-before-benchmark"
+kind: "decision_policy"
+status: "active"
+title: "Verify Target Environment Build Matches Spec Baseline Before Profiling"
+layer: 2
+category: "heuristic"
+domain: "device-benchmark"
+strength: "mandatory"
+recommended_op: "env-verify-or-deploy-build"
+confidence: 0.96
+summary: "Always verify the running build version on the target environment matches the specification baseline before running memory or performance benchmarks."
+intent: "Prevent invalid benchmark measurements caused by profiling a stale or mismatched target build."
+triggers:
+  tools: ["bash"]
+  keywords: ["smaps_rollup", "smaps", "dumpsys meminfo", "perf record"]
+behavioral_effect:
+  action: "Run `env-verify-or-deploy-build` and record `VerifiedTargetEnv` before collecting benchmark profiles."
+  prohibit:
+    - "Profiling memory or performance on a target environment without verifying its build version against the baseline spec"
+  prefer:
+    - "Running `env-verify-or-deploy-build` when the target build does not match `BuildArtifact`"
+guidance:
+  prefer:
+    - "Run `env-verify-or-deploy-build` before `env-profile-memory`"
+  prohibit:
+    - "Collecting benchmark profiles on an unverified target build"

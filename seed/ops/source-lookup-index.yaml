@@ -1,0 +1,13 @@
+id: "source-lookup-index"
+title: "Map Runtime Hotspots to Source Code via Code Search Index"
+domain: "source-analysis"
+execution: "main_loop"
+backing_skills: ["code-index-search"]
+backing_tools: ["grep", "read", "web_fetch"]
+requires: ["ProfileReport"]
+produces: ["HotspotSymbolMap"]
+max_steps: 12
+preconditions:
+  - "Query indexed source code before attempting binary debugging"
+verification:
+  - "Confirm concrete source file paths and allocation sites are identified"

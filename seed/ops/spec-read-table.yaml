@@ -1,0 +1,13 @@
+id: "spec-read-table"
+title: "Read Benchmark Spec and Baseline Build Info"
+domain: "docs"
+execution: "main_loop"
+backing_skills: ["doc-reader", "sheet-reader"]
+backing_tools: ["bash", "read"]
+requires: ["SpecDocUrl"]
+produces: ["BenchmarkSpec", "BuildArtifact"]
+max_steps: 8
+preconditions:
+  - "Resolve document tabs and source-data baseline tab before reading cell ranges"
+verification:
+  - "Confirm both the target metric rows and the baseline build version were extracted"

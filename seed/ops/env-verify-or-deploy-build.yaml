@@ -1,0 +1,13 @@
+id: "env-verify-or-deploy-build"
+title: "Verify Target Environment Build Matches Baseline or Deploy"
+domain: "device-env"
+execution: "main_loop"
+backing_skills: ["deploy-build-to-target"]
+backing_tools: ["bash"]
+requires: ["TargetDevice", "BuildArtifact"]
+produces: ["VerifiedTargetEnv"]
+max_steps: 15
+preconditions:
+  - "Compare running build version on TargetDevice against BuildArtifact"
+verification:
+  - "Target environment is verified to run the baseline BuildArtifact"

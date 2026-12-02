@@ -1,0 +1,14 @@
+id: "env-profile-memory"
+title: "Collect Runtime Memory and Subsystem Breakdown"
+domain: "device-env"
+execution: "main_loop"
+backing_skills: []
+backing_tools: ["bash"]
+requires: ["VerifiedTargetEnv", "BenchmarkSpec"]
+produces: ["ProfileReport"]
+action_signature: "smaps_rollup|smaps|showmap|dumpsys\\s+meminfo|perf\\s+record"
+max_steps: 12
+preconditions:
+  - "Ensure VerifiedTargetEnv is recorded before running memory profiling"
+verification:
+  - "Ensure RSS/PSS/heap and shared mapping breakdowns are captured for the target process"

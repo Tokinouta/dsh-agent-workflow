@@ -1,0 +1,13 @@
+id: "review-vote-and-check"
+title: "Verify CI Gates and Cast Review Vote"
+domain: "code-review"
+execution: "main_loop"
+backing_skills: ["review-gate-check"]
+backing_tools: ["bash"]
+requires: ["PullRequestRef"]
+produces: ["CheckVerdict"]
+max_steps: 10
+preconditions:
+  - "Inspect CI gate status before casting review/presubmit votes"
+verification:
+  - "Confirm all required CI checks pass or presubmit trigger is armed"

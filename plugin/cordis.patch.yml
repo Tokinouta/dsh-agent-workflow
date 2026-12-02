@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-agent-workflow
+      name: '@local/dsh-agent-workflow'
+      config: {}

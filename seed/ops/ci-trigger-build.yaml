@@ -1,0 +1,13 @@
+id: "ci-trigger-build"
+title: "Trigger CI Build with Pending Change"
+domain: "ci-build"
+execution: "main_loop"
+backing_skills: ["ci-build-trigger"]
+backing_tools: ["bash"]
+requires: ["ChangeMetadata"]
+produces: ["BuildArtifact"]
+max_steps: 12
+preconditions:
+  - "Map ChangeMetadata repository and branch to the target build configuration"
+verification:
+  - "Confirm CI build task ID is returned and queued"

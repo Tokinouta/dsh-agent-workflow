@@ -1,0 +1,20 @@
+{
+  "name": "@local/dsh-agent-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Artifact-Driven World Map, Committed Workflow Spines, Blackboard Checkpoint Referee, and JAZ-style Trajectory Evolution for DeepSeek Harness agents",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.1.0"
+  }
+}

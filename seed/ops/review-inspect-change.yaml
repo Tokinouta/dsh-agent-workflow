@@ -1,0 +1,13 @@
+id: "review-inspect-change"
+title: "Inspect Pull Request / Change Metadata and Diffs"
+domain: "code-review"
+execution: "main_loop"
+backing_skills: ["code-review"]
+backing_tools: ["bash", "read"]
+requires: ["PullRequestRef"]
+produces: ["ChangeMetadata"]
+max_steps: 8
+preconditions:
+  - "Query change metadata and file list via review CLI/MCP"
+verification:
+  - "Confirm repository, target branch, and modified file list are retrieved"

@@ -1,0 +1,26 @@
+id: "workflow-no-remote-debugger-before-source-index"
+kind: "decision_policy"
+status: "active"
+title: "Search Code Index Before Pushing Binary Debuggers onto Target Environment"
+layer: 3
+category: "taboo"
+domain: "native-debugging"
+strength: "strong"
+recommended_op: "source-lookup-index"
+confidence: 0.95
+summary: "When investigating runtime memory or performance hotspots, search the indexed source repository first instead of pushing lldb-server or gdbserver onto the target device."
+intent: "Prevent 30+ step binary-debugging detours when source code is searchable via the code index."
+triggers:
+  tools: ["bash"]
+  keywords: ["lldb-server", "gdbserver", "heap_dump_raw"]
+behavioral_effect:
+  action: "Use Basic Op `source-lookup-index` (`code-index-search` / `grep`) before attempting on-device binary debugging."
+  prohibit:
+    - "Pushing lldb-server or gdbserver to a target device before checking indexed source code"
+  prefer:
+    - "Searching symbol and allocation sites via source-lookup-index"
+guidance:
+  prefer:
+    - "Use `source-lookup-index` (`code-index-search`) to map libraries and symbols to source files"
+  prohibit:
+    - "Pushing `lldb-server` or `gdbserver` onto a target device before checking indexed source"

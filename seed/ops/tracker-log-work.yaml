@@ -1,0 +1,13 @@
+id: "tracker-log-work"
+title: "Record Engineering Worklog Entry"
+domain: "tracker"
+execution: "main_loop"
+backing_skills: ["worklog-recorder"]
+backing_tools: ["bash"]
+requires: ["RootCauseReport"]
+produces: ["WorklogEntryReceipt"]
+max_steps: 8
+preconditions:
+  - "Check existing tracker records to avoid duplicates"
+verification:
+  - "Confirm worklog entry is saved without duplicate records"

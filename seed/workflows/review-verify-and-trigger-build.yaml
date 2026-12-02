@@ -1,0 +1,24 @@
+id: "review-verify-and-trigger-build"
+title: "Inspect Change -> Verify CI Gates -> Trigger CI Build"
+description: "Inspect a code change, verify or vote on CI gates, and trigger a CI build artifact."
+trigger_keywords:
+  - "pull request"
+  - "change"
+  - "vote"
+  - "presubmit"
+  - "build"
+  - "ci"
+initial_artifacts:
+  - "PullRequestRef"
+target_artifacts:
+  - "BuildArtifact"
+checkpoints:
+  - op_id: "review-inspect-change"
+    required_artifact: "ChangeMetadata"
+    rationale: "Inspect repository, branch, and file list of the change."
+  - op_id: "review-vote-and-check"
+    required_artifact: "CheckVerdict"
+    rationale: "Check CI gate results and cast required review votes."
+  - op_id: "ci-trigger-build"
+    required_artifact: "BuildArtifact"
+    rationale: "Trigger CI build incorporating the change."

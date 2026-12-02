@@ -1,0 +1,13 @@
+id: "doc-publish-report"
+title: "Publish Structured Engineering Report"
+domain: "docs"
+execution: "main_loop"
+backing_skills: ["doc-writer"]
+backing_tools: ["write", "bash"]
+requires: ["HotspotSymbolMap"]
+produces: ["ReportDocUrl"]
+max_steps: 10
+preconditions:
+  - "Include baseline metrics, hotspot breakdown, and source-level optimization plan"
+verification:
+  - "Verify the report document contains the baseline comparison table and optimization plan"

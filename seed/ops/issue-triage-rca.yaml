@@ -1,0 +1,13 @@
+id: "issue-triage-rca"
+title: "Triage Issue Ticket and Produce Root-Cause Report"
+domain: "diagnostics"
+execution: "main_loop"
+backing_skills: ["diagnosing-bugs"]
+backing_tools: ["read", "grep", "bash"]
+requires: ["IssueTicketRef"]
+produces: ["RootCauseReport"]
+max_steps: 18
+preconditions:
+  - "Extract crash/hang stack traces and verify timestamps against logs"
+verification:
+  - "Confirm evidence-backed root cause and subsystem attribution are documented"

@@ -1,0 +1,20 @@
+id: "issue-triage-to-worklog"
+title: "Triage Issue Ticket -> Record Engineering Worklog"
+description: "Triage an issue ticket into a root-cause report and log the completed investigation in the team tracker."
+trigger_keywords:
+  - "issue"
+  - "ticket"
+  - "crash"
+  - "triage"
+  - "worklog"
+initial_artifacts:
+  - "IssueTicketRef"
+target_artifacts:
+  - "WorklogEntryReceipt"
+checkpoints:
+  - op_id: "issue-triage-rca"
+    required_artifact: "RootCauseReport"
+    rationale: "Produce evidence-backed root cause report from issue logs."
+  - op_id: "tracker-log-work"
+    required_artifact: "WorklogEntryReceipt"
+    rationale: "Record the completed investigation in the team worklog tracker."
