@@ -2,6 +2,8 @@
 
 Single-Loop Workflow Spine, World Map, Referee & Self-Evolving Learner for **DeepSeek Harness (DSH)**.
 
+**New here? Read the [tutorial](docs/tutorial.md) — install, first plan, execution loop, teaching your own domain, and the learning loop.**
+
 ## Overview
 
 Stateless agents struggle to decompose complex multi-domain engineering tasks into basic operations because they lack:
@@ -14,7 +16,7 @@ Stateless agents struggle to decompose complex multi-domain engineering tasks in
 
 ### 1. World Map & Typed Basic Ops (`~/.dsh/workflow/`)
 - **`world-map.yaml`**: Artifact ontology (`SpecDocUrl`, `BenchmarkSpec`, `BuildArtifact`, `TargetDevice`, `VerifiedTargetEnv`, `ProfileReport`, `HotspotSymbolMap`, `ReportDocUrl`, etc.).
-- **`ops/*.yaml`**: Macro-primitives (`execution_mode: "main_loop"`) declaring `backing_skills`, `backing_tools`, `requires`, `produces`, `verify_hint`, and `max_steps`.
+- **`ops/*.yaml`**: Macro-primitives (`execution: "main_loop"`) declaring `backing_skills`, `backing_tools`, `requires`, `produces`, and `max_steps`.
 - **`workflows/*.yaml`**: Composable single-loop workflow spines (`op_chain`) triggered by initial/goal artifacts and domain keywords.
 
 ### 2. Single-Loop Spine Planner & Blackboard (`plugin/src/planner.js`)
